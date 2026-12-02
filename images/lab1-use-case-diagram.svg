@@ -1,0 +1,287 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif">
+  <defs>
+    <!-- Тіні для об'єму блоків та центрального прецедента -->
+    <filter id="box-shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+    <filter id="core-shadow" x="-6%" y="-10%" width="112%" height="126%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1e3a8a" flood-opacity="0.16"/>
+    </filter>
+
+    <!-- Маркер UML 2.x для <<include>> (пунктирна стрілка з відкритим наконечником) -->
+    <marker id="arrow-include" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 2 2 L 10 6 L 2 10" fill="none" stroke="#0284c7" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+
+    <!-- Маркер UML 2.x для <<extend>> (пунктирна стрілка з відкритим наконечником) -->
+    <marker id="arrow-extend" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 2 2 L 10 6 L 2 10" fill="none" stroke="#16a34a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+
+    <!-- Маркер UML 2.x для Generalization / успадкування (порожній трикутник) -->
+    <marker id="arrow-generalization" viewBox="0 0 16 16" refX="14" refY="8" markerWidth="14" markerHeight="14" orient="auto">
+      <polygon points="2,2 14,8 2,14" fill="#f8fafc" stroke="#1e3a8a" stroke-width="2" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Загальний фон полотна -->
+  <rect width="1200" height="900" rx="12" fill="#f8fafc"/>
+  <rect x="1" y="1" width="1198" height="898" rx="11" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Верхній заголовок діаграми -->
+  <g transform="translate(24, 16)">
+    <rect width="1152" height="58" rx="10" fill="#1e3a8a" filter="url(#box-shadow)"/>
+    <text x="24" y="28" fill="#ffffff" font-size="18.5" font-weight="700">Діаграма прецедентів (UML 2.x Use-Case) веб-застосунку «MandryStay»</text>
+    <text x="24" y="47" fill="#bae6fd" font-size="12" font-weight="500">Платформа онлайн-бронювання готелів, шале та туристичних турів • ЛР №1 • ІС-43 Андронов Данило</text>
+    <rect x="990" y="15" width="140" height="28" rx="14" fill="#0284c7"/>
+    <text x="1060" y="33.5" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">UML 2.x Notation</text>
+  </g>
+
+  <!-- Межа системи (System Boundary) -->
+  <g filter="url(#box-shadow)">
+    <rect x="218" y="88" width="764" height="664" rx="8" fill="#ffffff" stroke="#1e3a8a" stroke-width="2"/>
+    <path d="M 218 96 Q 218 88 226 88 L 974 88 Q 982 88 982 96 L 982 126 L 218 126 Z" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2"/>
+    <line x1="218" y1="126" x2="982" y2="126" stroke="#bfdbfe" stroke-width="1.5"/>
+    <text x="600" y="112" fill="#0f172a" font-size="14.5" font-weight="700" text-anchor="middle">«system»  MandryStay — Веб-застосунок онлайн-бронювання</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- ЗВ'ЯЗКИ АСОЦІАЦІЇ ТА УСПАДКУВАННЯ (під овалами для чистого стику)   -->
+  <!-- ===================================================================== -->
+  <g stroke="#0f172a" stroke-width="1.75" fill="none">
+    <!-- Гість -> UC1..UC5 -->
+    <line x1="140" y1="224" x2="246" y2="166"/>
+    <line x1="140" y1="224" x2="246" y2="231"/>
+    <line x1="140" y1="224" x2="246" y2="296"/>
+    <line x1="140" y1="224" x2="246" y2="361"/>
+    <line x1="140" y1="238" x2="254" y2="448"/>
+
+    <!-- Авторизований клієнт -> UC11, UC10 -->
+    <line x1="140" y1="570" x2="244" y2="548"/>
+    <line x1="140" y1="584" x2="354" y2="656"/>
+
+    <!-- UC8 -> Платіжний сервіс -->
+    <line x1="954" y1="356" x2="1060" y2="356"/>
+
+    <!-- Адміністратор готелю -> UC12, UC10, UC13 -->
+    <line x1="954" y1="540" x2="1060" y2="588"/>
+    <line x1="626" y1="656" x2="1060" y2="600"/>
+    <line x1="954" y1="706" x2="1060" y2="612"/>
+  </g>
+
+  <!-- Успадкування (Generalization): Авторизований клієнт ───▷ Гість -->
+  <line x1="108" y1="514" x2="108" y2="310" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arrow-generalization)"/>
+
+  <!-- ===================================================================== -->
+  <!-- ЗВ'ЯЗКИ <<include>> ТА <<extend>>                                     -->
+  <!-- ===================================================================== -->
+  <!-- <<extend>>: Вибір додаткових послуг (UC6) - - -> Оформлення бронювання (UC5) -->
+  <line x1="678" y1="176" x2="486" y2="422" stroke="#16a34a" stroke-width="1.9" stroke-dasharray="6,4" marker-end="url(#arrow-extend)"/>
+
+  <!-- <<include>>: Оформлення бронювання (UC5) - - -> UC7, UC8, UC9 -->
+  <line x1="505" y1="426" x2="678" y2="266" stroke="#0284c7" stroke-width="1.9" stroke-dasharray="6,4" marker-end="url(#arrow-include)"/>
+  <line x1="526" y1="433" x2="678" y2="356" stroke="#0284c7" stroke-width="1.9" stroke-dasharray="6,4" marker-end="url(#arrow-include)"/>
+  <line x1="542" y1="448" x2="678" y2="448" stroke="#0284c7" stroke-width="1.9" stroke-dasharray="6,4" marker-end="url(#arrow-include)"/>
+
+  <!-- Підписи стереотипів на лініях (з білою підкладкою, без накладань) -->
+  <g font-size="11.5" font-weight="700" text-anchor="middle">
+    <!-- <<extend>> на лінії UC6 -> UC5 у відкритій зоні (607, 261) -->
+    <rect x="565" y="249" width="84" height="22" rx="11" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.2"/>
+    <text x="607" y="264" fill="#15803d">«extend»</text>
+
+    <!-- <<include>> на лінії UC5 -> UC7 у точці (606, 333) -->
+    <rect x="563" y="322" width="86" height="22" rx="11" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
+    <text x="606" y="337" fill="#0369a1">«include»</text>
+
+    <!-- <<include>> на лінії UC5 -> UC8 у точці (610, 391) -->
+    <rect x="567" y="380" width="86" height="22" rx="11" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
+    <text x="610" y="395" fill="#0369a1">«include»</text>
+
+    <!-- <<include>> на лінії UC5 -> UC9 у точці (610, 448) -->
+    <rect x="567" y="437" width="86" height="22" rx="11" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
+    <text x="610" y="452" fill="#0369a1">«include»</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- АКТОРИ (4 АКТОРИ)                                                     -->
+  <!-- ===================================================================== -->
+  <!-- Актор 1: Гість (Відвідувач) -->
+  <g id="actor-guest">
+    <circle cx="108" cy="180" r="13" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.4"/>
+    <line x1="108" y1="193" x2="108" y2="232" stroke="#1e3a8a" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="84" y1="207" x2="132" y2="207" stroke="#1e3a8a" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="108" y1="232" x2="90" y2="260" stroke="#1e3a8a" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="108" y1="232" x2="126" y2="260" stroke="#1e3a8a" stroke-width="2.4" stroke-linecap="round"/>
+    <text x="108" y="280" fill="#0f172a" font-size="14" font-weight="700" text-anchor="middle">Гість</text>
+    <text x="108" y="297" fill="#475569" font-size="12.5" font-weight="600" text-anchor="middle">(Відвідувач)</text>
+  </g>
+
+  <!-- Актор 2: Авторизований клієнт -->
+  <g id="actor-client">
+    <circle cx="108" cy="535" r="13" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.4"/>
+    <line x1="108" y1="548" x2="108" y2="587" stroke="#1e3a8a" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="84" y1="562" x2="132" y2="562" stroke="#1e3a8a" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="108" y1="587" x2="90" y2="615" stroke="#1e3a8a" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="108" y1="587" x2="126" y2="615" stroke="#1e3a8a" stroke-width="2.4" stroke-linecap="round"/>
+    <text x="108" y="635" fill="#0f172a" font-size="13.5" font-weight="700" text-anchor="middle">Авторизований</text>
+    <text x="108" y="652" fill="#0f172a" font-size="13.5" font-weight="700" text-anchor="middle">клієнт</text>
+  </g>
+
+  <!-- Актор 3: Платіжний сервіс (зовнішня система) -->
+  <g id="actor-payment">
+    <rect x="1028" y="282" width="128" height="20" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
+    <text x="1092" y="295.5" fill="#0369a1" font-size="10.5" font-weight="700" text-anchor="middle">«зовнішня система»</text>
+    <circle cx="1092" cy="324" r="13" fill="#ffffff" stroke="#0284c7" stroke-width="2.4"/>
+    <line x1="1092" y1="337" x2="1092" y2="376" stroke="#0284c7" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="1068" y1="351" x2="1116" y2="351" stroke="#0284c7" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="1092" y1="376" x2="1074" y2="404" stroke="#0284c7" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="1092" y1="376" x2="1110" y2="404" stroke="#0284c7" stroke-width="2.4" stroke-linecap="round"/>
+    <text x="1092" y="424" fill="#0f172a" font-size="13.5" font-weight="700" text-anchor="middle">Платіжний</text>
+    <text x="1092" y="441" fill="#0f172a" font-size="13.5" font-weight="700" text-anchor="middle">сервіс</text>
+  </g>
+
+  <!-- Актор 4: Адміністратор готелю -->
+  <g id="actor-admin">
+    <circle cx="1092" cy="560" r="13" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.4"/>
+    <line x1="1092" y1="573" x2="1092" y2="612" stroke="#1e3a8a" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="1068" y1="587" x2="1116" y2="587" stroke="#1e3a8a" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="1092" y1="612" x2="1074" y2="640" stroke="#1e3a8a" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="1092" y1="612" x2="1110" y2="640" stroke="#1e3a8a" stroke-width="2.4" stroke-linecap="round"/>
+    <text x="1092" y="660" fill="#0f172a" font-size="13.5" font-weight="700" text-anchor="middle">Адміністратор</text>
+    <text x="1092" y="677" fill="#0f172a" font-size="13.5" font-weight="700" text-anchor="middle">готелю</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- ПРЕЦЕДЕНТИ (13 USE CASES)                                             -->
+  <!-- ===================================================================== -->
+  <!-- Ліва колонка (прецеденти перегляду й пошуку для Гостя) -->
+  <g text-anchor="middle" font-size="12.8" font-weight="600" fill="#0f172a">
+    <!-- UC1 -->
+    <ellipse cx="376" cy="166" rx="130" ry="26" fill="#f8fafc" stroke="#0284c7" stroke-width="1.8"/>
+    <text x="376" y="162">Перегляд каталогу</text>
+    <text x="376" y="178">номерів та турів</text>
+
+    <!-- UC2 -->
+    <ellipse cx="376" cy="231" rx="130" ry="26" fill="#f8fafc" stroke="#0284c7" stroke-width="1.8"/>
+    <text x="376" y="227">Пошук та фільтрація</text>
+    <text x="376" y="243">за датами і напрямком</text>
+
+    <!-- UC3 -->
+    <ellipse cx="376" cy="296" rx="130" ry="26" fill="#f8fafc" stroke="#0284c7" stroke-width="1.8"/>
+    <text x="376" y="292">Порівняння тарифів</text>
+    <text x="376" y="308">у тарифній сітці</text>
+
+    <!-- UC4 -->
+    <ellipse cx="376" cy="361" rx="130" ry="26" fill="#f8fafc" stroke="#0284c7" stroke-width="1.8"/>
+    <text x="376" y="357">Перегляд правил / FAQ</text>
+    <text x="376" y="373">та опису логіки</text>
+  </g>
+
+  <!-- UC5: Центральний прецедент -->
+  <g text-anchor="middle" filter="url(#core-shadow)">
+    <ellipse cx="398" cy="448" rx="144" ry="33" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2.6"/>
+    <rect x="328" y="405" width="140" height="17" rx="8.5" fill="#1e3a8a"/>
+    <text x="398" y="416.5" fill="#ffffff" font-size="9.5" font-weight="700" letter-spacing="0.4">ОСНОВНИЙ ПРЕЦЕДЕНТ</text>
+    <text x="398" y="444" fill="#0f172a" font-size="13.5" font-weight="700">Оформлення</text>
+    <text x="398" y="462" fill="#0f172a" font-size="13.5" font-weight="700">бронювання номера</text>
+  </g>
+
+  <!-- Права-верхня колонка (extend та include прецеденти) -->
+  <g text-anchor="middle" font-size="12.8" font-weight="600" fill="#0f172a">
+    <!-- UC6 -->
+    <ellipse cx="816" cy="176" rx="138" ry="27" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="816" y="172">Вибір додаткових</text>
+    <text x="816" y="188">послуг</text>
+
+    <!-- UC7 -->
+    <ellipse cx="816" cy="266" rx="138" ry="27" fill="#f8fafc" stroke="#0284c7" stroke-width="1.8"/>
+    <text x="816" y="262">Валідація контактних</text>
+    <text x="816" y="278">даних</text>
+
+    <!-- UC8 -->
+    <ellipse cx="816" cy="356" rx="138" ry="27" fill="#f8fafc" stroke="#0284c7" stroke-width="1.8"/>
+    <text x="816" y="352">Вибір способу та</text>
+    <text x="816" y="368">проведення оплати</text>
+
+    <!-- UC9 -->
+    <ellipse cx="816" cy="448" rx="138" ry="27" fill="#f8fafc" stroke="#0284c7" stroke-width="1.8"/>
+    <text x="816" y="444">Генерація цифрового</text>
+    <text x="816" y="460">ваучера</text>
+  </g>
+
+  <!-- Нижня зона (Авторизований клієнт та Адміністратор готелю) -->
+  <g text-anchor="middle" font-size="12.8" font-weight="600" fill="#0f172a">
+    <!-- UC11 -->
+    <ellipse cx="380" cy="548" rx="136" ry="27" fill="#f8fafc" stroke="#0284c7" stroke-width="1.8"/>
+    <text x="380" y="544">Керування власними</text>
+    <text x="380" y="560">бронюваннями</text>
+
+    <!-- UC10 -->
+    <ellipse cx="490" cy="656" rx="136" ry="27" fill="#f8fafc" stroke="#0284c7" stroke-width="1.8"/>
+    <text x="490" y="652">Авторизація та вхід</text>
+    <text x="490" y="668">до кабінету</text>
+
+    <!-- UC12 -->
+    <ellipse cx="816" cy="540" rx="138" ry="27" fill="#f8fafc" stroke="#0284c7" stroke-width="1.8"/>
+    <text x="816" y="536">Керування номерним</text>
+    <text x="816" y="552">фондом і тарифами</text>
+
+    <!-- UC13 -->
+    <ellipse cx="816" cy="706" rx="138" ry="27" fill="#f8fafc" stroke="#0284c7" stroke-width="1.8"/>
+    <text x="816" y="702">Обробка та</text>
+    <text x="816" y="718">підтвердження заявок</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- ЛЕГЕНДА ДІАГРАМИ ВНИЗУ                                               -->
+  <!-- ===================================================================== -->
+  <g transform="translate(24, 768)">
+    <rect width="1152" height="114" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#box-shadow)"/>
+    <text x="20" y="24" fill="#1e3a8a" font-size="13" font-weight="800">ЛЕГЕНДА ДІАГРАМИ (UML 2.x)</text>
+    <line x1="20" y1="33" x2="1132" y2="33" stroke="#e2e8f0" stroke-width="1"/>
+
+    <!-- Ряд 1 -->
+    <!-- 1. Асоціація -->
+    <g transform="translate(24, 55)">
+      <line x1="0" y1="0" x2="54" y2="0" stroke="#0f172a" stroke-width="2"/>
+      <text x="66" y="4" fill="#0f172a" font-size="12" font-weight="700">Асоціація</text>
+      <text x="142" y="4" fill="#475569" font-size="11.5">— взаємодія актора з прецедентом</text>
+    </g>
+
+    <!-- 2. <<include>> -->
+    <g transform="translate(405, 55)">
+      <line x1="0" y1="0" x2="54" y2="0" stroke="#0284c7" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-include)"/>
+      <text x="66" y="4" fill="#0369a1" font-size="12" font-weight="700">«include»</text>
+      <text x="132" y="4" fill="#475569" font-size="11.5">— обов'язкове включення підпроцесу</text>
+    </g>
+
+    <!-- 3. Центральний прецедент -->
+    <g transform="translate(795, 55)">
+      <ellipse cx="26" cy="0" rx="26" ry="11" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2.2"/>
+      <text x="64" y="4" fill="#1e3a8a" font-size="12" font-weight="700">Центральний прецедент</text>
+      <text x="216" y="4" fill="#475569" font-size="11.5">— головний сценарій</text>
+    </g>
+
+    <!-- Ряд 2 -->
+    <!-- 4. Успадкування -->
+    <g transform="translate(24, 88)">
+      <line x1="0" y1="0" x2="52" y2="0" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arrow-generalization)"/>
+      <text x="66" y="4" fill="#1e3a8a" font-size="12" font-weight="700">Успадкування</text>
+      <text x="160" y="4" fill="#475569" font-size="11.5">— клієнт наслідує права гостя</text>
+    </g>
+
+    <!-- 5. <<extend>> -->
+    <g transform="translate(405, 88)">
+      <line x1="0" y1="0" x2="54" y2="0" stroke="#16a34a" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-extend)"/>
+      <text x="66" y="4" fill="#15803d" font-size="12" font-weight="700">«extend»</text>
+      <text x="128" y="4" fill="#475569" font-size="11.5">— опційне розширення сценарію</text>
+    </g>
+
+    <!-- 6. Стандартний прецедент / Актор -->
+    <g transform="translate(795, 88)">
+      <ellipse cx="26" cy="0" rx="26" ry="11" fill="#f8fafc" stroke="#0284c7" stroke-width="1.8"/>
+      <text x="64" y="4" fill="#0f172a" font-size="12" font-weight="700">Прецедент (Use Case)</text>
+      <text x="206" y="4" fill="#475569" font-size="11.5">— функція системи</text>
+    </g>
+  </g>
+</svg>
