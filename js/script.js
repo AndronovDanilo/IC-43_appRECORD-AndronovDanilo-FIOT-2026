@@ -27,6 +27,16 @@ document.addEventListener('DOMContentLoaded', () => {
         window.mountLab5Report(document);
     }
 
+    // Монтування даних Лабораторної роботи №6 (з js/lab6-record-data.js)
+    if (typeof window.mountLab6Report === 'function') {
+        window.mountLab6Report(document);
+    }
+
+    // Монтування даних Лабораторної роботи №7 (з js/lab7-record-data.js)
+    if (typeof window.mountLab7Report === 'function') {
+        window.mountLab7Report(document);
+    }
+
     const labTabButtons = document.querySelectorAll('.lab-tab-btn');
     const subtabsGroups = document.querySelectorAll('.subtabs-group');
     const tabContents = document.querySelectorAll('.tab-content');
@@ -86,7 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 firstPill.click();
             }
         } else if (otherContainer) {
-            // Для незаповнених лабораторних робіт (ЛР6–ЛР9)
+            // Для незаповнених лабораторних робіт (ЛР8–ЛР9)
             otherContainer.style.display = 'block';
             otherContainer.classList.add('active');
             const otherTitle = document.getElementById('other-lab-title');
@@ -109,10 +119,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Початкова активація: за замовчуванням Лабораторна робота №5 (data-lab="5")
+    // Початкова активація: за замовчуванням Лабораторна робота №7 (data-lab="7")
     const activeBtn =
         document.querySelector('.lab-tab-btn.active') ||
-        document.querySelector('.lab-tab-btn[data-lab="5"]') ||
+        document.querySelector('.lab-tab-btn[data-lab="7"]') ||
         labTabButtons[0];
     if (activeBtn) {
         activateLab(activeBtn.getAttribute('data-lab'));
