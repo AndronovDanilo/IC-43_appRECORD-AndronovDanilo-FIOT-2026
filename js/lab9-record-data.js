@@ -631,6 +631,20 @@ ${LAB9_LINKS.map(
     </ul>
 </div>
 
+<h3>Сертифікат про проходження курсу Udemy</h3>
+<div class="links-card">
+    <p><strong>Курс:</strong> React - The Complete Guide (incl. Next.js, Redux) &middot; <strong>Викладач:</strong> Academind by Maximilian Schwarzmüller</p>
+    <p><strong>Студент:</strong> Андронов Данило &middot; <strong>Дата:</strong> 13.12.2026 &middot; <strong>Тривалість:</strong> 71.5 год. &middot; <strong>Номер:</strong> <code>UC-c45ec0a4-f10a-4df0-ad7f-434e9b9b5375</code></p>
+    <ul>
+        <li>&bull; Офіційна перевірка на Udemy: <a href="https://ude.my/UC-c45ec0a4-f10a-4df0-ad7f-434e9b9b5375" target="_blank" rel="noopener noreferrer">https://ude.my/UC-c45ec0a4-f10a-4df0-ad7f-434e9b9b5375</a></li>
+        <li>&bull; Сертифікат у форматі PDF: <a href="images/udemy-react-certificate.pdf" target="_blank" rel="noopener noreferrer">Завантажити PDF</a></li>
+    </ul>
+    <figure style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; text-align: center; margin: 16px 0 0 0;">
+        <img src="images/udemy-react-certificate.png" alt="Сертифікат Udemy — React - The Complete Guide (Андронов Данило)" style="max-width: 100%; height: auto; border: 1px solid #cbd5e1; border-radius: 4px;">
+        <figcaption style="font-size: 12px; color: #64748b; margin-top: 8px; font-weight: 600;">Сертифікат Udemy № UC-c45ec0a4-f10a-4df0-ad7f-434e9b9b5375 — React - The Complete Guide (incl. Next.js, Redux)</figcaption>
+    </figure>
+</div>
+
 <h3>Живий попередній перегляд ЛР №9 (GitHub Pages):</h3>
 <div class="preview-box" style="padding: 12px; background: #0f172a; border: 2px solid #334155;">
     <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 14px; background: #1e293b; border-radius: 6px 6px 0 0; color: #94a3b8; font-size: 12px;">
