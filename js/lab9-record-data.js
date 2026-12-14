@@ -7,6 +7,7 @@
  * Виконавець: Андронов Данило Юрійович, група ІС-43 (№1 у списку, Варіант №1).
  */
 
+(() => {
 function escapeLab9Html(text) {
   return String(text)
     .replace(/&/g, '&amp;')
@@ -832,3 +833,4 @@ if (typeof module !== 'undefined' && module.exports) {
     mountLab9Report,
   };
 }
+})();
