@@ -22,6 +22,10 @@ function renderTeamCodeBlock(rawText) {
   return `<div class="code-container"><pre>${escapeTeamHtml(rawText)}</pre></div>`;
 }
 
+function formatInlineTeamText(rawText) {
+  return escapeTeamHtml(rawText).replace(/`([^`]+)`/g, '<code>$1</code>');
+}
+
 const TEAM_PROJECT_LINKS = [
   {
     title: 'Репозиторій проєкту на GitHub',
@@ -47,7 +51,29 @@ const TEAM_MEMBERS_ROLES = [
     role: 'Team Lead',
     name: 'Андронов Данило',
     area: 'Координація команди та інтеграція',
-    details: 'Координація команди, планування етапів, розподіл задач, контроль інтеграції та якості релізу, супровід подання проєкту й звітної документації.',
+    details: 'Координація команди, планування етапів, розподіл задач, архітектурний нагляд, контроль якості релізу (CI/CD) та супровід подання й захисту проєкту.',
+    extendedBullets: [
+      {
+        title: 'Планування та координація команди (6 учасників)',
+        text: 'Формування дорожньої карти хакатону й семестрового проєкту, декомпозиція задач між напрямками (`sim`, `scene`, `ui`, `data`, `bridge`, `e2e`), синхронізація щоденних ітерацій, пріоритезація черги задач та оперативне зняття технічних блокерів між підсистемами.',
+      },
+      {
+        title: 'Управління обсягом робіт і дедлайнами (Scope & Delivery)',
+        text: 'Визначення MVP-критеріїв для всіх 4 фаз гри (`Design`, `Launch Review`, `Run`, `Debrief`), балансування скоупу й пріоритезація ключових фіч (`Solo` / `Team` режим на 2–4 ролі, 7 сценаріїв, `Real-Mission Match`, `History` у `localStorage`, `Share`-посилання `#share=v1...`) з контролем відповідності умовам 2026 NASA Space Apps Challenge.',
+      },
+      {
+        title: 'Крос-модульна інтеграція та архітектурний контроль',
+        text: 'Узгодження міжмодульних контрактів і ADR (`docs/adr/0001–0003`) між чистим Rust-ядром (`src/sim/` із `SplitMix64` PRNG), декларативною специфікацією 3D-сцени (`src/scene/` -> `SceneSpec` JSON), клієнтським інтерфейсом на Leptos 0.8 (`src/ui/`) і JS-мостом (`js/bridge/` на Three.js 0.186.1) для збереження детермінованості симуляції та повної незалежності від бекенду.',
+      },
+      {
+        title: 'Контроль якості, CI/CD та реліз-менеджмент',
+        text: 'Нагляд за пайплайном `.github/workflows/deploy.yml`: проходження нативних тестів `cargo test` (включно з `tests/sweep.rs` і `tests/credits.rs`) та браузерних smoke-тестів Playwright (`e2e/`), верифікація релізної збірки `trunk build --release --public-url /SpaceOooops/`, перевірка адаптивності й доступності (`WebGL fallback`, `Low/High Graphics`, `Reduced Motion`, шрифт `Atkinson Hyperlegible`) перед публікацією на GitHub Pages.',
+      },
+      {
+        title: 'Документація, подання та захист проєкту',
+        text: 'Координація підготовки технічної й користувацької документації (`README.md`, `GLOSSARY.md`), матеріалів подання на хакатон (`task/submission/FIELDS.md`, 30-секундне демо-відео), фінальна перевірка звітного порталу (`IC-43_appRECORD-AndronovDanilo-FIOT-2026`) та організація підготовки команди до презентації й захисту.',
+      },
+    ],
   },
   {
     num: '5.2',
@@ -298,7 +324,17 @@ ${TEAM_MEMBERS_ROLES.map(
 ${TEAM_MEMBERS_ROLES.map(
   (m) => `<div class="links-card" style="margin-bottom: 14px;">
     <p style="margin-bottom: 6px;"><strong>${escapeTeamHtml(m.num)} ${escapeTeamHtml(m.role)} — ${escapeTeamHtml(m.name)}</strong> <span style="color: #475569;">(<code>${escapeTeamHtml(m.area)}</code>)</span></p>
-    <p style="margin-bottom: 0;">${escapeTeamHtml(m.details)}</p>
+    <p style="margin-bottom: ${Array.isArray(m.extendedBullets) && m.extendedBullets.length ? '8px' : '0'};">${escapeTeamHtml(m.details)}</p>${
+      Array.isArray(m.extendedBullets) && m.extendedBullets.length
+        ? `\n    <ul style="list-style: disc; margin: 0 0 0 20px; padding: 0;">\n${m.extendedBullets
+            .map((b) =>
+              typeof b === 'string'
+                ? `        <li style="margin-bottom: 6px;">${formatInlineTeamText(b)}</li>`
+                : `        <li style="margin-bottom: 6px;"><strong>${escapeTeamHtml(b.title)}:</strong> ${formatInlineTeamText(b.text)}</li>`
+            )
+            .join('\n')}\n    </ul>`
+        : ''
+    }
 </div>`
 ).join('\n')}`,
   },
