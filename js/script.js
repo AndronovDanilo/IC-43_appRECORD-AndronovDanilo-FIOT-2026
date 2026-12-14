@@ -47,6 +47,11 @@ document.addEventListener('DOMContentLoaded', () => {
         window.mountLab9Report(document);
     }
 
+    // Монтування даних Командного проєкту (з js/team-project-record-data.js)
+    if (typeof window.mountTeamProjectReport === 'function') {
+        window.mountTeamProjectReport(document);
+    }
+
     const labTabButtons = document.querySelectorAll('.lab-tab-btn');
     const subtabsGroups = document.querySelectorAll('.subtabs-group');
     const tabContents = document.querySelectorAll('.tab-content');
@@ -92,7 +97,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         tabContents.forEach(c => c.classList.remove('active'));
 
-        const targetGroup = document.getElementById(`lab${labNum}-subtabs`);
+        const targetGroup = document.getElementById(
+            String(labNum) === 'team' ? 'team-subtabs' : `lab${labNum}-subtabs`
+        );
 
         if (targetGroup) {
             if (otherContainer) {
@@ -122,7 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     setupSubtabPills();
 
-    // Перемикання лабораторних у горизонтальному ряду (№1 .. №9)
+    // Перемикання лабораторних і командного проєкту у горизонтальному ряду
     labTabButtons.forEach(btn => {
         btn.addEventListener('click', () => {
             activateLab(btn.getAttribute('data-lab'));

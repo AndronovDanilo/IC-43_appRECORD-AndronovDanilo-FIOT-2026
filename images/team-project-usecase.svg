@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 880" width="1200" height="880" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif">
+  <defs>
+    <filter id="box-shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+    <filter id="core-shadow" x="-6%" y="-10%" width="112%" height="126%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1e3a8a" flood-opacity="0.14"/>
+    </filter>
+
+    <!-- Маркер UML 2.x для Generalization / успадкування (порожній трикутник) -->
+    <marker id="arrow-generalization" viewBox="0 0 16 16" refX="14" refY="8" markerWidth="14" markerHeight="14" orient="auto">
+      <polygon points="2,2 14,8 2,14" fill="#f8fafc" stroke="#1e3a8a" stroke-width="2" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Загальний фон полотна -->
+  <rect width="1200" height="880" rx="12" fill="#f8fafc"/>
+  <rect x="1" y="1" width="1198" height="878" rx="11" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Верхній заголовок діаграми -->
+  <g transform="translate(24, 16)">
+    <rect width="1152" height="58" rx="10" fill="#1e3a8a" filter="url(#box-shadow)"/>
+    <text x="24" y="28" fill="#ffffff" font-size="18.5" font-weight="700">Діаграма прецедентів (UML 2.x Use-Case) командного проєкту «SpaceOooops»</text>
+    <text x="24" y="47" fill="#bae6fd" font-size="12" font-weight="500">Браузерна гра проєктування космічних місій • 2026 NASA Space Apps Challenge • Team SpaceOooops (Kyiv)</text>
+    <rect x="990" y="15" width="140" height="28" rx="14" fill="#0284c7"/>
+    <text x="1060" y="33.5" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">UML 2.x Notation</text>
+  </g>
+
+  <!-- Межа системи (System Boundary) -->
+  <g filter="url(#box-shadow)">
+    <rect x="235" y="90" width="720" height="652" rx="12" fill="#ffffff" stroke="#1e3a8a" stroke-width="2"/>
+    <path d="M 235 102 Q 235 90 247 90 L 943 90 Q 955 90 955 102 L 955 128 L 235 128 Z" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2"/>
+    <line x1="235" y1="128" x2="955" y2="128" stroke="#bfdbfe" stroke-width="1.5"/>
+    <text x="595" y="114" fill="#0f172a" font-size="14.5" font-weight="700" text-anchor="middle">«system»  SpaceOooops — Проєктування, симуляція та аналіз космічної місії</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- ЗВ'ЯЗКИ АСОЦІАЦІЇ ТА УСПАДКУВАННЯ (під овалами для чистого стику)   -->
+  <!-- ===================================================================== -->
+  <g stroke="#0f172a" stroke-width="1.75" fill="none">
+    <!-- Гравець (Solo) -> UC-1..UC-7 -->
+    <line x1="156" y1="240" x2="377" y2="172"/>
+    <line x1="156" y1="240" x2="377" y2="244"/>
+    <line x1="156" y1="240" x2="377" y2="316"/>
+    <line x1="156" y1="240" x2="377" y2="388"/>
+    <line x1="156" y1="240" x2="377" y2="460"/>
+    <line x1="156" y1="240" x2="377" y2="532"/>
+    <line x1="156" y1="240" x2="377" y2="604"/>
+
+    <!-- Команда (2–4 ролі) -> UC-8 -->
+    <line x1="156" y1="595" x2="377" y2="686"/>
+
+    <!-- Симулятор (Rust sim + RNG) -> UC-3..UC-8 -->
+    <line x1="813" y1="316" x2="1038" y2="410"/>
+    <line x1="813" y1="388" x2="1038" y2="410"/>
+    <line x1="813" y1="460" x2="1038" y2="410"/>
+    <line x1="813" y1="532" x2="1038" y2="410"/>
+    <line x1="813" y1="604" x2="1038" y2="410"/>
+    <line x1="813" y1="686" x2="1038" y2="410"/>
+  </g>
+
+  <!-- Успадкування (Generalization): Команда (2–4 ролі) ───▷ Гравець (Solo) -->
+  <line x1="112" y1="530" x2="112" y2="332" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arrow-generalization)"/>
+
+  <!-- ===================================================================== -->
+  <!-- АКТОРИ (3 АКТОРИ: ЗЛІВА ТА СПРАВА)                                    -->
+  <!-- ===================================================================== -->
+  <!-- Актор 1: Гравець (Solo) -->
+  <g id="actor-player">
+    <circle cx="112" cy="200" r="13" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.4"/>
+    <line x1="112" y1="213" x2="112" y2="252" stroke="#1e3a8a" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="88" y1="227" x2="136" y2="227" stroke="#1e3a8a" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="112" y1="252" x2="94" y2="280" stroke="#1e3a8a" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="112" y1="252" x2="130" y2="280" stroke="#1e3a8a" stroke-width="2.4" stroke-linecap="round"/>
+    <text x="112" y="300" fill="#0f172a" font-size="14" font-weight="700" text-anchor="middle">Гравець</text>
+    <text x="112" y="317" fill="#475569" font-size="12.5" font-weight="600" text-anchor="middle">(Solo)</text>
+  </g>
+
+  <!-- Актор 2: Команда (2–4 ролі) -->
+  <g id="actor-team">
+    <circle cx="112" cy="550" r="13" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.4"/>
+    <line x1="112" y1="563" x2="112" y2="602" stroke="#1e3a8a" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="88" y1="577" x2="136" y2="577" stroke="#1e3a8a" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="112" y1="602" x2="94" y2="630" stroke="#1e3a8a" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="112" y1="602" x2="130" y2="630" stroke="#1e3a8a" stroke-width="2.4" stroke-linecap="round"/>
+    <text x="112" y="650" fill="#0f172a" font-size="14" font-weight="700" text-anchor="middle">Команда</text>
+    <text x="112" y="667" fill="#475569" font-size="12.5" font-weight="600" text-anchor="middle">(2–4 ролі)</text>
+  </g>
+
+  <!-- Актор 3: Симулятор (Rust sim + RNG) -->
+  <g id="actor-simulator">
+    <rect x="1020" y="330" width="128" height="20" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
+    <text x="1084" y="343.5" fill="#0369a1" font-size="10.5" font-weight="700" text-anchor="middle">«рушій симуляції»</text>
+    <circle cx="1084" cy="372" r="13" fill="#ffffff" stroke="#0284c7" stroke-width="2.4"/>
+    <line x1="1084" y1="385" x2="1084" y2="424" stroke="#0284c7" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="1060" y1="399" x2="1108" y2="399" stroke="#0284c7" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="1084" y1="424" x2="1066" y2="452" stroke="#0284c7" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="1084" y1="424" x2="1102" y2="452" stroke="#0284c7" stroke-width="2.4" stroke-linecap="round"/>
+    <text x="1084" y="472" fill="#0f172a" font-size="14" font-weight="700" text-anchor="middle">Симулятор</text>
+    <text x="1084" y="489" fill="#475569" font-size="12" font-weight="600" text-anchor="middle">(Rust sim + RNG)</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- ПРЕЦЕДЕНТИ (USE CASES)                                                -->
+  <!-- ===================================================================== -->
+  <g text-anchor="middle" fill="#0f172a">
+    <!-- UC-1 -->
+    <ellipse cx="595" cy="172" rx="218" ry="27" fill="#f8fafc" stroke="#0284c7" stroke-width="1.8"/>
+    <text x="595" y="176.5" font-size="13.5" font-weight="600">Вибір режиму (Solo / Team)</text>
+
+    <!-- UC-2 -->
+    <ellipse cx="595" cy="244" rx="218" ry="27" fill="#f8fafc" stroke="#0284c7" stroke-width="1.8"/>
+    <text x="595" y="248.5" font-size="13.5" font-weight="600">Вибір сценарію (7 місій)</text>
+
+    <!-- UC-3 (Ключовий процес) -->
+    <g filter="url(#core-shadow)">
+      <ellipse cx="595" cy="316" rx="218" ry="27" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2.4"/>
+      <text x="595" y="312" font-size="13.5" font-weight="700">Проєктування місії</text>
+      <text x="595" y="329" font-size="12.5" font-weight="600" fill="#1e3a8a">(4 вкладки ролей · 5 живих лімітів)</text>
+    </g>
+
+    <!-- UC-4 -->
+    <ellipse cx="595" cy="388" rx="218" ry="27" fill="#f8fafc" stroke="#0284c7" stroke-width="1.8"/>
+    <text x="595" y="384" font-size="13.5" font-weight="600">Перевірка лімітів та</text>
+    <text x="595" y="401" font-size="13" font-weight="600">Launch Review (Go / No-Go)</text>
+
+    <!-- UC-5 (Ключовий процес) -->
+    <g filter="url(#core-shadow)">
+      <ellipse cx="595" cy="460" rx="218" ry="27" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2.4"/>
+      <text x="595" y="456" font-size="13.5" font-weight="700">Запуск симуляції (Run)</text>
+      <text x="595" y="473" font-size="12.5" font-weight="600" fill="#1e3a8a">та прийняття рішень під час подій</text>
+    </g>
+
+    <!-- UC-6 -->
+    <ellipse cx="595" cy="532" rx="218" ry="27" fill="#f8fafc" stroke="#0284c7" stroke-width="1.8"/>
+    <text x="595" y="528" font-size="13.5" font-weight="600">Аналіз Debrief та</text>
+    <text x="595" y="545" font-size="13" font-weight="600">Real-Mission Match</text>
+
+    <!-- UC-7 -->
+    <ellipse cx="595" cy="604" rx="218" ry="27" fill="#f8fafc" stroke="#0284c7" stroke-width="1.8"/>
+    <text x="595" y="600" font-size="13.5" font-weight="600">Збереження історії та</text>
+    <text x="595" y="617" font-size="13" font-weight="600">Share-посилання</text>
+
+    <!-- UC-8 (Командне розширення) -->
+    <ellipse cx="595" cy="686" rx="218" ry="30" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.9"/>
+    <text x="595" y="681" font-size="13.5" font-weight="700" fill="#0f172a">Командні ролі (2–4 гравці)</text>
+    <text x="595" y="699" font-size="12.5" font-weight="600" fill="#15803d">та персональні цілі (Personal Objectives)</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- ЛЕГЕНДА ДІАГРАМИ ВНИЗУ                                               -->
+  <!-- ===================================================================== -->
+  <g transform="translate(24, 756)">
+    <rect width="1152" height="108" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#box-shadow)"/>
+    <text x="20" y="23" fill="#1e3a8a" font-size="13" font-weight="800">ЛЕГЕНДА ДІАГРАМИ (UML 2.x)</text>
+    <line x1="20" y1="32" x2="1132" y2="32" stroke="#e2e8f0" stroke-width="1"/>
+
+    <!-- Ряд 1 -->
+    <g transform="translate(24, 53)">
+      <line x1="0" y1="0" x2="52" y2="0" stroke="#0f172a" stroke-width="2"/>
+      <text x="64" y="4" fill="#0f172a" font-size="12" font-weight="700">Асоціація</text>
+      <text x="138" y="4" fill="#475569" font-size="11.5">— взаємодія актора з прецедентом</text>
+    </g>
+
+    <g transform="translate(405, 53)">
+      <ellipse cx="26" cy="0" rx="26" ry="11" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2.2"/>
+      <text x="64" y="4" fill="#1e3a8a" font-size="12" font-weight="700">Ключовий прецедент</text>
+      <text x="202" y="4" fill="#475569" font-size="11.5">— ядро проєктування й симуляції</text>
+    </g>
+
+    <g transform="translate(795, 53)">
+      <ellipse cx="26" cy="0" rx="26" ry="11" fill="#f8fafc" stroke="#0284c7" stroke-width="1.8"/>
+      <text x="64" y="4" fill="#0f172a" font-size="12" font-weight="700">Прецедент (Use Case)</text>
+      <text x="204" y="4" fill="#475569" font-size="11.5">— функція гри</text>
+    </g>
+
+    <!-- Ряд 2 -->
+    <g transform="translate(24, 84)">
+      <line x1="0" y1="0" x2="50" y2="0" stroke="#1e3a8a" stroke-width="2" marker-end="url(#arrow-generalization)"/>
+      <text x="64" y="4" fill="#1e3a8a" font-size="12" font-weight="700">Успадкування</text>
+      <text x="158" y="4" fill="#475569" font-size="11.5">— команда наслідує дії гравця</text>
+    </g>
+
+    <g transform="translate(405, 84)">
+      <ellipse cx="26" cy="0" rx="26" ry="11" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+      <text x="64" y="4" fill="#15803d" font-size="12" font-weight="700">Командна функція</text>
+      <text x="190" y="4" fill="#475569" font-size="11.5">— ролі та Personal Objectives</text>
+    </g>
+
+    <g transform="translate(795, 84)">
+      <rect x="0" y="-10" width="52" height="20" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
+      <text x="26" y="3.5" fill="#0369a1" font-size="9.5" font-weight="700" text-anchor="middle">sim+RNG</text>
+      <text x="64" y="4" fill="#0369a1" font-size="12" font-weight="700">Симулятор</text>
+      <text x="140" y="4" fill="#475569" font-size="11.5">— детерміноване Rust-ядро</text>
+    </g>
+  </g>
+</svg>
