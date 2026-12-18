@@ -82,8 +82,8 @@ const PERSONAL_SUBTABS = [
   {
     id: 'personal-overview',
     pillLabel: '1–3. Назва, посилання та стек',
-    title: 'Персональний проєкт — MandryStay',
-    html: `<h2>Персональний проєкт — «MandryStay»</h2>
+    title: 'HTML+CSS+JS проєкт — MandryStay',
+    html: `<h2>HTML+CSS+JS проєкт — «MandryStay»</h2>
 <div class="info-card">
     <p><strong>1. Назва та виконавець:</strong> <strong>MandryStay</strong> — персональний вебзастосунок онлайн-бронювання готельних номерів, шале та туристичних турів. Виконавець: <strong>Андронов Данило Юрійович</strong>, студент групи <strong>ІС-43</strong> (№1 у списку, <strong>Варіант 1</strong>), індивідуальна розробка з дисципліни «Web-орієнтовані технології. Frontend розробка».</p>
     <p><strong>2. Тема проєкту:</strong> Проєктування та реалізація повного клієнтського вебзастосунку туристичної платформи <strong>«MandryStay»</strong> — від UML Use-Case аналізу та дизайн-системи у Figma до адаптивної верстки, модальних інтерфейсів, пагінації каталогу, валідації форм і збереження кошика у <code>localStorage</code>.</p>
@@ -479,8 +479,8 @@ ${renderPersonalCodeBlock(PERSONAL_TREE_TEXT)}
 
 const PERSONAL_PROJECT_RECORD_DATA = {
   labId: 'personal',
-  tabLabel: 'Персональний проєкт',
-  tabFullLabel: 'Персональний проєкт (MandryStay)',
+  tabLabel: 'HTML+CSS+JS проєкт',
+  tabFullLabel: 'HTML+CSS+JS проєкт (MandryStay)',
   activeByDefault: false,
   projectTitle: 'MandryStay — Сервіс онлайн-бронювання готелів і турів',
   student: 'Андронов Данило Юрійович',
