@@ -52,6 +52,16 @@ document.addEventListener('DOMContentLoaded', () => {
         window.mountTeamProjectReport(document);
     }
 
+    // Монтування даних Персонального проєкту (з js/personal-project-record-data.js)
+    if (typeof window.mountPersonalProjectReport === 'function') {
+        window.mountPersonalProjectReport(document);
+    }
+
+    // Монтування даних React-проєкту (з js/react-project-record-data.js)
+    if (typeof window.mountReactProjectReport === 'function') {
+        window.mountReactProjectReport(document);
+    }
+
     const labTabButtons = document.querySelectorAll('.lab-tab-btn');
     const subtabsGroups = document.querySelectorAll('.subtabs-group');
     const tabContents = document.querySelectorAll('.tab-content');
@@ -97,8 +107,13 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         tabContents.forEach(c => c.classList.remove('active'));
 
+        const subtabsIdMap = {
+            team: 'team-subtabs',
+            personal: 'personal-subtabs',
+            react: 'react-subtabs',
+        };
         const targetGroup = document.getElementById(
-            String(labNum) === 'team' ? 'team-subtabs' : `lab${labNum}-subtabs`
+            subtabsIdMap[String(labNum)] || `lab${labNum}-subtabs`
         );
 
         if (targetGroup) {
